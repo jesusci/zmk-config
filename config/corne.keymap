@@ -5,17 +5,42 @@
  */
 
 #define ZMK_MOUSE_DEFAULT_SCRL_VAL 35 // 10
+#include <behaviors/mouse_keys.dtsi>
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/ext_power.h>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/mouse.h>
 #include <dt-bindings/zmk/rgb.h>
 
-// Definiciones para layout español
-#define ES_NTIL RA(N)  // ñ
-#define ES_ACUT GRAVE  // ´ (acento)
-#define ES_IEXL RA(N1) // ¡
-#define ES_IQUE RA(FSLH) // ¿
+// Definiciones para layout español (ES-ES)
+#define ES_NTIL RA(N)       // ñ
+#define ES_ACUT GRAVE       // ´ (acento)
+#define ES_IEXL RA(N1)      // ¡
+#define ES_IQUE RA(FSLH)    // ¿
+#define ES_LBKT RA(LBKT)    // [
+#define ES_RBKT RA(RBKT)    // ]
+#define ES_LBRC RA(SQT)     // {
+#define ES_RBRC RA(NUHS)    // }
+#define ES_BSLH RA(GRAVE)   // backslash
+#define ES_PIPE RA(N1)      // | (AltGr+1 en ES)
+#define ES_AT   RA(N2)      // @
+#define ES_HASH RA(N3)      // #
+#define ES_TILD RA(N4)      // ~
+#define ES_CARET LS(LBKT)   // ^ (Shift+`)
+#define ES_GRV  LBKT        // ` (acento grave, tecla ` en ES)
+
+&msc {
+    acceleration-exponent = <0>;      // 0
+    time-to-max-speed-ms = <0>;       // 300
+    delay-ms = <0>;                   // 0
+};
+
+
+&mmv {
+    time-to-max-speed-ms = <400>;
+    acceleration-exponent = <1>;
+};
 
 / {
         keymap {
@@ -42,9 +67,9 @@
 // | SHFT |  <  |  >  |  [  |  ]  |  /  |   |  \  |  _  | HOME | PG_UP | PG_DWN | END |
 //                    | GUI |     | SPC |   | ENT | MED | ALT |
                         bindings = <
-   &kp ESC    &kp N1    &kp N2    &kp N3    &kp N4    &kp N5         &kp N6   &kp N7   &kp N8   &kp N9     &kp N0      &kp DEL
-   &kp LCTRL  &kp RA(N1) &kp RA(FSLH) &kp LBRC &kp RBRC &kp QMARK    &kp ESC  &kp LEFT &kp DOWN &kp UP     &kp RIGHT   &kp INS
-   &kp LSHFT  &kp LT    &kp GT    &kp LBKT  &kp RBKT  &kp FSLH       &kp BSLH &kp UNDER &kp HOME &kp PG_UP &kp PG_DN   &kp END
+   &kp ESC    &kp N1       &kp N2       &kp N3       &kp N4       &kp N5             &kp N6       &kp N7   &kp N8   &kp N9     &kp N0      &kp DEL
+   &kp LCTRL  &kp ES_IEXL  &kp ES_IQUE  &kp ES_LBRC  &kp ES_RBRC  &kp QMARK          &kp ESC      &kp LEFT &kp DOWN &kp UP     &kp RIGHT   &kp INS
+   &kp LSHFT  &kp LT       &kp GT       &kp ES_LBKT  &kp ES_RBKT  &kp FSLH           &kp ES_BSLH  &kp UNDER &kp HOME &kp PG_UP &kp PG_DN   &kp END
                                     &kp LGUI     &trans       &kp SPACE      &kp RET  &mo 3   &kp RALT
                         >;
                 };
@@ -56,9 +81,9 @@
 // | SHFT | RGB | RGB | RGB | RGB | RGB |   |  _  |  +  |  {  |  }  | "|" |  ~   |
 //                    | GUI | MED | SPC |   | ENT |     | ALT |
                         bindings = <
-   &kp TAB      &kp EXCL        &kp AT          &kp HASH        &kp DLLR        &kp PRCNT           &kp CARET &kp AMPS  &kp ASTRK &kp LPAR &kp RPAR &kp BSPC
-   &bt BT_CLR   &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4        &kp MINUS &kp EQUAL &kp RA(N) &kp GRAVE &kp BSLH &kp GRAVE
-   &kp LSHFT &rgb_ug RGB_TOG &rgb_ug RGB_BRI &rgb_ug RGB_BRD &rgb_ug RGB_HUI &rgb_ug RGB_HUD &kp UNDER &kp PLUS  &kp LBRC  &kp RBRC &kp PIPE &kp TILDE
+   &kp TAB      &kp EXCL        &kp ES_AT       &kp ES_HASH     &kp DLLR        &kp PRCNT             &kp ES_CARET &kp AMPS  &kp ASTRK &kp LPAR &kp RPAR &kp BSPC
+   &bt BT_CLR   &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4          &kp MINUS    &kp EQUAL &kp RA(N) &kp GRAVE &kp ES_BSLH &kp ES_GRV
+   &kp LSHFT &rgb_ug RGB_TOG &rgb_ug RGB_BRI &rgb_ug RGB_BRD &rgb_ug RGB_HUI &rgb_ug RGB_HUD   &kp UNDER    &kp PLUS  &kp ES_LBRC &kp ES_RBRC &kp ES_PIPE &kp ES_TILD
                              &kp LGUI &mo 3   &kp SPACE   &kp RET   &trans    &kp RALT
                         >;
                 };
