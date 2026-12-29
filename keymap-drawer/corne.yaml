@@ -18,8 +18,8 @@ layers:
   - LCTRL
   - AltGr+1
   - AltGr+/
-  - '{'
-  - '}'
+  - AltGr+'
+  - AltGr+#
   - '?'
   - ESC
   - LEFT
@@ -30,10 +30,10 @@ layers:
   - LSHFT
   - <
   - '>'
-  - '['
-  - ']'
+  - AltGr+[
+  - AltGr+]
   - /
-  - \
+  - AltGr+`
   - _
   - HOME
   - PG UP
@@ -48,11 +48,11 @@ layers:
   raise:
   - TAB
   - '!'
-  - '@'
-  - '#'
+  - AltGr+2
+  - AltGr+3
   - $
   - '%'
-  - ^
+  - Sft+[
   - '&'
   - '*'
   - (
@@ -68,8 +68,8 @@ layers:
   - '='
   - AltGr+N
   - '`'
-  - \
-  - '`'
+  - AltGr+`
+  - '['
   - LSHFT
   - RGB TOG
   - RGB BRI
@@ -78,10 +78,10 @@ layers:
   - RGB HUD
   - _
   - +
-  - '{'
-  - '}'
-  - '|'
-  - '~'
+  - AltGr+'
+  - AltGr+#
+  - AltGr+1
+  - AltGr+4
   - LGUI
   - {t: media, type: held}
   - SPACE
